@@ -90,10 +90,19 @@ uvicorn app:app --reload
 
 Después se puede abrir `http://127.0.0.1:8000/docs`.
 
+## API publicada
+
+El servicio está desplegado en Vercel:
+
+- API: <https://detector-grietas-cnn.vercel.app/>
+- Estado: <https://detector-grietas-cnn.vercel.app/health>
+- Documentación: <https://detector-grietas-cnn.vercel.app/docs>
+- Predicción: `POST https://detector-grietas-cnn.vercel.app/predict`
+
 ### Petición en Postman
 
 1. Método `POST`.
-2. URL: `http://127.0.0.1:8000/predict` en local o la URL pública de Vercel.
+2. URL: `https://detector-grietas-cnn.vercel.app/predict`.
 3. En **Body**, seleccionar **form-data**.
 4. Crear la clave `archivo`, cambiar el tipo a **File** y elegir una imagen.
 5. Enviar la petición.
@@ -121,8 +130,8 @@ Al importar el repositorio, se debe configurar **Root Directory** como `api`.
 Vercel detectará `app.py`, instalará `requirements.txt` e incluirá el modelo de
 `api/modelo/` mediante `vercel.json`.
 
-El despliegue definitivo y la prueba con Postman se realizan después de subir
-el repositorio a GitHub.
+El proyecto se encuentra desplegado y el endpoint `/health` confirma que el
+modelo LiteRT está cargado con entrada `[1, 128, 128, 3]` y salida `[1, 1]`.
 
 ## Alternativa en Cloud Run
 
